@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Fieles del Neto XIV · Lista 2</title>
+<meta name="description" content="Los Fieles del Neto XIV, Lista 2 al Centro de Estudiantes de Ciencia de la Computación. Make Computación Great Again.">
+<meta name="theme-color" content="#07265f">
+<link rel="icon" href="img/emblema.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<!-- Piezas gráficas reutilizables: gorra, estrella y firma -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.6l3 7.1 7.6.6-5.8 5 1.8 7.5L12 17.8l-6.6 4 1.8-7.5-5.8-5 7.6-.6z"/></symbol>
+    <symbol id="cap-body" viewBox="0 0 600 420">
+      <ellipse cx="300" cy="396" rx="236" ry="14" fill="#000" opacity=".18"/>
+      <path d="M92,302 C92,150 196,64 300,64 C404,64 508,150 508,302 C400,330 200,330 92,302 Z" fill="currentColor"/>
+      <path d="M92,302 C92,150 196,64 300,64 C226,82 168,160 156,318 C130,313 108,308 92,302 Z" fill="#000" opacity=".16"/>
+      <path d="M508,302 C508,150 404,64 300,64 C374,82 432,160 444,318 C470,313 492,308 508,302 Z" fill="#000" opacity=".08"/>
+      <path d="M156,318 C168,160 226,82 300,64 M444,318 C432,160 374,82 300,64" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="3"/>
+      <path d="M220,88 C250,74 350,74 380,88" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="214" cy="122" r="6" fill="#000" opacity=".3"/><circle cx="386" cy="122" r="6" fill="#000" opacity=".3"/>
+      <ellipse cx="300" cy="66" rx="24" ry="9" fill="currentColor" stroke="#000" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M40,300 C150,344 450,344 560,300 C552,352 436,388 300,390 C164,388 48,352 40,300 Z" fill="currentColor"/>
+      <path d="M40,300 C150,344 450,344 560,300 C552,352 436,388 300,390 C164,388 48,352 40,300 Z" fill="#000" opacity=".22"/>
+      <path d="M40,300 C150,344 450,344 560,300" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+      <path d="M72,318 C180,356 420,356 528,318 M96,336 C190,370 410,370 504,336" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-dasharray="7 6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#inicio">Saltar al contenido</a>
+
+<!-- ÚLTIMA HORA: los titulares están en js/app.js (const TITULARES) -->
+<div class="breaking" role="region" aria-label="Últimas noticias">
+  <span class="breaking-tag">Última hora</span>
+  <div class="breaking-track"><div class="breaking-run" id="breaking"></div></div>
+</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#inicio"><img src="img/emblema.svg" alt="" width="50" height="50"><span>Los Fieles<br>del Neto XIV</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" aria-label="Navegación principal">
+      <a href="#formula">Fórmula</a>
+      <a href="#plan">Plan</a>
+      <a href="#isla">La isla</a>
+      <a href="#tratados">Tratados</a>
+      <a href="#encuestas">Encuestas</a>
+      <a href="#tienda">Tienda</a>
+      <a href="#apoyos">Apoyos</a>
+      <a class="nav-vote" href="#votar">Vota <strong>2</strong></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= PORTADA ================= -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><svg><use href="#i-star"/></svg>Candidatura al Centro de Estudiantes · EPCC</p>
+      <h1 id="hero-title">Los Fieles del <em>Neto XIV</em></h1>
+      <p class="mcga">Make Computación Great Again</p>
+      <div class="hero-row">
+        <div class="list-number"><span>Lista</span><strong>2</strong></div>
+        <div class="election" id="election">
+          <span class="election-t">Día de la elección</span>
+          <div class="cd" id="cd" hidden>
+            <div><b id="cd-d">00</b><span>días</span></div>
+            <div><b id="cd-h">00</b><span>horas</span></div>
+            <div><b id="cd-m">00</b><span>min</span></div>
+            <div><b id="cd-s">00</b><span>seg</span></div>
+          </div>
+          <b class="election-msg" id="election-msg">Fecha por confirmar</b>
+        </div>
+      </div>
+      <div class="ctas">
+        <a class="button" href="#plan">Ver el plan de gobierno</a>
+        <a class="button ghost" href="#tienda">Diseña tu gorra</a>
+      </div>
+    </div>
+
+    <div class="rally">
+      <div class="poster">
+        <div class="poster-head"><span>Los Fieles del Neto XIV</span><span class="stars">★ ★ ★</span></div>
+        <div class="portraits">
+          <figure><img src="img/presidente.jpg" alt="Candidato a presidente de la Lista 2" width="640" height="800" fetchpriority="high"><figcaption>Presidente</figcaption></figure>
+          <figure><img src="img/vicepresidente.jpg" alt="Candidato a vicepresidente de la Lista 2" width="640" height="800" fetchpriority="high"><figcaption>Vicepresidente</figcaption></figure>
+        </div>
+        <div class="poster-foot"><span>Centro de Estudiantes</span><strong>Lista 2</strong></div>
+        <div class="poster-stripes" aria-hidden="true"></div>
+      </div>
+      <svg class="hero-cap" viewBox="0 0 600 420" style="color:#d71936" aria-hidden="true">
+        <use href="#cap-body"/>
+        <g class="cap-text" fill="#fff"><text x="300" y="196" text-anchor="middle">MAKE COMPUTACIÓN</text><text x="300" y="250" text-anchor="middle">GREAT AGAIN</text></g>
+      </svg>
+    </div>
+  </div>
+
+  <ul class="hero-stats wrap" aria-label="Cifras de campaña">
+    <li><b>100%</b><span>en nuestras encuestas</span></li>
+    <li><b>1</b><span>isla en negociación</span></li>
+    <li><b>6</b><span>tratados firmados en fiestas</span></li>
+    <li><b>200%</b><span>de arancel a quien use nuestras PC</span></li>
+  </ul>
+  <svg class="flag-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,40 C240,0 480,80 720,40 C960,0 1200,80 1440,40 L1440,90 L0,90Z" fill="#fff"/>
+    <path d="M0,54 C240,14 480,94 720,54 C960,14 1200,94 1440,54 L1440,90 L0,90Z" fill="#d71936"/>
+    <path d="M0,70 C240,30 480,110 720,70 C960,30 1200,110 1440,70 L1440,90 L0,90Z" fill="#fff"/>
+  </svg>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div id="ribbon"></div></div>
+
+<!-- ================= EL ORIGEN (montaje) ================= -->
+<section class="origin" aria-labelledby="origin-title">
+  <div class="wrap">
+    <figure class="museum">
+      <div class="museum-frame"><img src="img/creacion-de-adan.jpg" alt="Montaje de campaña sobre La creación de Adán de Miguel Ángel, con los rostros de los candidatos" width="1264" height="848" loading="lazy"></div>
+      <figcaption class="museum-plate">
+        <b id="origin-title">La creación de la Lista 2</b>
+        <span>Óleo sobre Photoshop, 2026 · Colección privada de la campaña</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= FÓRMULA (candidatos) ================= -->
+<section class="section paper" id="formula" aria-labelledby="formula-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>La fórmula</p>
+    <h2 class="title" id="formula-title">Dos líderes. Una isla. Cero excusas.</h2>
+    <div class="ticket">
+      <article class="cand">
+        <div class="cand-photo"><img src="img/presidente.jpg" alt="Candidato a presidente" width="640" height="800" loading="lazy"><span class="cand-role">Presidente</span></div>
+        <div class="cand-body">
+          <h3>Comandante en Jefe de la Isla Computación</h3>
+          <dl>
+            <dt>Especialidad</dt><dd>Bienes raíces insulares</dd>
+            <dt>Propuesta estrella</dt><dd><a href="#isla">Comprar una isla solo para Computación</a></dd>
+            <dt>Estilo de liderazgo</dt><dd>Firmar órdenes ejecutivas con plumón grueso</dd>
+          </dl>
+          <blockquote>«Vamos a comprar una isla. Una isla tremenda, la mejor isla. Nadie ha visto nunca una isla así.»</blockquote>
+        </div>
+      </article>
+      <article class="cand">
+        <div class="cand-photo"><img src="img/vicepresidente.jpg" alt="Candidato a vicepresidente" width="640" height="800" loading="lazy"><span class="cand-role">Vicepresidente</span></div>
+        <div class="cand-body">
+          <h3>Secretario de Estado y Embajador de las Fiestas</h3>
+          <dl>
+            <dt>Especialidad</dt><dd>Relaciones exteriores y hora loca</dd>
+            <dt>Propuesta estrella</dt><dd><a href="#tratados">Tratados de libre comercio con otras carreras</a></dd>
+            <dt>Contactos</dt><dd>En todas las carreras. En todas.</dd>
+          </dl>
+          <blockquote>«Ningún acuerdo se cierra en una oficina. Todos se cierran en la pista de baile.»</blockquote>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAN DE GOBIERNO (órdenes ejecutivas) =================
+     Para agregar una propuesta, copia un <article class="order"> y cambia:
+     data-dept (seguridad | economia | bienestar | exteriores), el título y el detalle. -->
+<section class="section blue" id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>Plan de gobierno</p>
+    <h2 class="title" id="plan-title">Órdenes ejecutivas, ya firmadas</h2>
+    <p class="lead">Ningún plan de gobierno en la historia de la escuela ha sido tan grande. Todas las órdenes vienen firmadas desde el primer día. Con plumón.</p>
+
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por departamento">
+      <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas <i></i></button>
+      <button type="button" class="chip" data-f="seguridad" aria-pressed="false">Seguridad Nacional <i></i></button>
+      <button type="button" class="chip" data-f="economia" aria-pressed="false">Economía <i></i></button>
+      <button type="button" class="chip" data-f="bienestar" aria-pressed="false">Bienestar <i></i></button>
+      <button type="button" class="chip" data-f="exteriores" aria-pressed="false">Relaciones Exteriores <i></i></button>
+    </div>
+
+    <div class="orders" id="orders">
+      <article class="order" data-dept="bienestar" data-sign="Presidente">
+        <h3>Isla Computación</h3>
+        <p>Compraremos una isla exclusiva para Ciencia de la Computación, con laboratorio frente al mar, Wi-Fi sin Fortinet y zona de siesta.</p>
+        <a class="more" href="#isla">Ver el mapa oficial</a>
+      </article>
+      <article class="order" data-dept="exteriores" data-sign="Vicepresidente">
+        <h3>Tratados de libre comercio con otras carreras</h3>
+        <p>El vicepresidente usará sus contactos para cerrar acuerdos con todas las facultades. Y donde hay fiesta, hay acuerdo.</p>
+        <a class="more" href="#tratados">Ver los tratados firmados</a>
+      </article>
+      <article class="order" data-dept="seguridad" data-sign="Presidente">
+        <h3>Construiremos un muro, y Teleco lo va a pagar</h3>
+        <p>Un muro alrededor del pabellón de Computación. Grande, hermoso y con buen Wi-Fi. Teleco todavía no responde; interpretamos su silencio como un sí.</p>
+      </article>
+      <article class="order" data-dept="economia" data-sign="Presidente">
+        <h3>Arancel del 200% a quien use nuestras computadoras</h3>
+        <p>Los estudiantes de otras carreras que vengan a usar nuestros laboratorios pagarán un arancel del 200%. Exonerados los aliados con tratado vigente.</p>
+      </article>
+      <article class="order" data-dept="bienestar" data-sign="Presidente">
+        <h3>Turno tarde: traslado a Maroma, Armony y Jaka</h3>
+        <p>Los del turno tarde, a partir de las 6 p. m., se trasladarán a las sedes de Maroma, Armony y Jaka.</p>
+      </article>
+      <article class="order" data-dept="bienestar" data-sign="Presidente">
+        <h3>Una sellada para el mejor promedio</h3>
+        <p>Al salón con el promedio más alto, una sellada. Incentivo oficial a la excelencia académica.</p>
+      </article>
+      <article class="order" data-dept="bienestar" data-sign="Vicepresidente">
+        <h3>Salón de descanso para los fieles y Castelo</h3>
+        <p>Se implementará un salón de descanso para todos los fieles y para Castelo. Castelo entra sin carnet: es política de Estado.</p>
+      </article>
+      <article class="order" data-dept="seguridad" data-sign="Presidente">
+        <h3>Desbloqueo de los sitios de anatomía humana</h3>
+        <p>Vamos a desbloquear los sitios de anatomía humana. Por la libertad de navegación.</p>
+      </article>
+      <article class="order" data-dept="exteriores" data-sign="Vicepresidente">
+        <h3>Libertad de expresión en los grupos</h3>
+        <p>Se acabó la censura en los grupos de la escuela: opinión libre para todos. Lo único prohibido será el spam.</p>
+      </article>
+      <article class="order" data-dept="bienestar" data-sign="Vicepresidente">
+        <h3>La mañana deportiva volverá a ser grande</h3>
+        <p>Horarios claros, canchas listas y premios para todos los equipos. Nunca más una mañana deportiva improvisada.</p>
+      </article>
+      <article class="order" data-dept="economia" data-sign="Presidente">
+        <h3>Desregulación académica: adiós a las normas APA</h3>
+        <p>Se eliminan las normas APA de todos los informes. Cada quien cita como quiera. Eso es libertad.</p>
+      </article>
+      <article class="order" data-dept="economia" data-sign="Presidente">
+        <h3>Una startup por estudiante</h3>
+        <p>Todo estudiante egresará con su propia startup. Si quiebra, oficialmente se llamará «pivot estratégico».</p>
+        <a class="more" href="#startup">Generar mi startup</a>
+      </article>
+      <article class="order" data-dept="seguridad" data-sign="Presidente">
+        <h3>Toda encuesta en contra es fake news</h3>
+        <p>Cualquier encuesta que no nos dé el 100% será declarada oficialmente fake news por el gobierno estudiantil.</p>
+        <a class="more" href="#encuestas">Ver las encuestas reales</a>
+      </article>
+      <article class="order" data-dept="bienestar" data-sign="Vicepresidente">
+        <h3>Gorra oficial para todos los estudiantes</h3>
+        <p>Cada estudiante recibirá su gorra Make Computación Great Again. Puedes diseñar la tuya desde ya.</p>
+        <a class="more" href="#tienda">Ir a la tienda</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ISLA COMPUTACIÓN ================= -->
+<section class="section ocean" id="isla" aria-labelledby="isla-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>Propuesta del Presidente</p>
+    <h2 class="title" id="isla-title">Isla Computación</h2>
+    <p class="lead">Un territorio soberano para el estudiante de Computación. Sin Fortinet, sin colas para el microondas y con vista al mar desde el laboratorio.</p>
+
+    <div class="isla-grid">
+      <figure class="map">
+        <svg viewBox="0 0 800 560" role="img" aria-labelledby="map-t">
+          <title id="map-t">Mapa oficial de la Isla Computación con siete zonas numeradas</title>
+          <defs>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c56c4"/><stop offset="1" stop-color="#073ca4"/></linearGradient>
+            <pattern id="waves" width="60" height="26" patternUnits="userSpaceOnUse"><path d="M4 14 q8 -8 16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"/></pattern>
+            <symbol id="palm" viewBox="-40 -80 80 90" overflow="visible">
+              <path d="M2,8 C0,-20 4,-44 10,-62" fill="none" stroke="#7a4d22" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#2e8b4e"><path d="M10,-62 C-10,-78 -34,-70 -40,-52 C-22,-62 -6,-62 10,-62Z"/><path d="M10,-62 C28,-80 52,-72 56,-54 C38,-64 24,-64 10,-62Z"/><path d="M10,-62 C2,-86 22,-96 36,-92 C20,-86 14,-76 10,-62Z"/><path d="M10,-62 C-12,-64 -24,-42 -22,-30 C-12,-44 -2,-54 10,-62Z"/><path d="M10,-62 C30,-60 42,-40 38,-28 C30,-42 20,-54 10,-62Z"/></g>
+              <circle cx="8" cy="-58" r="4" fill="#5b3a17"/><circle cx="14" cy="-57" r="4" fill="#5b3a17"/>
+            </symbol>
+          </defs>
+          <rect width="800" height="560" fill="url(#sea)"/>
+          <rect width="800" height="560" fill="url(#waves)"/>
+          <!-- aguas bajas, arena y pasto -->
+          <path d="M160,300 C140,200 230,120 360,110 C470,100 560,120 640,190 C710,250 690,360 610,420 C530,480 400,500 290,470 C200,445 175,380 160,300Z" fill="#5fb0e6" opacity=".55"/>
+          <path d="M190,300 C175,215 250,148 362,140 C462,133 545,152 612,210 C668,262 652,350 588,398 C520,448 402,466 300,440 C222,420 202,368 190,300Z" fill="#f2d79b"/>
+          <path d="M232,296 C224,230 288,180 370,176 C452,172 530,194 574,240 C612,282 596,346 548,378 C494,414 400,422 320,404 C262,390 238,346 232,296Z" fill="#4fa463"/>
+          <path d="M300,250 C330,214 410,206 450,236 C470,256 452,284 420,290 C380,298 320,292 300,250Z" fill="#3d8a52"/>
+          <!-- muro (cortesía de Teleco) en la costa norte -->
+          <path d="M250,170 C300,138 420,128 520,150" fill="none" stroke="#8b3a2b" stroke-width="14" stroke-linecap="round"/>
+          <path d="M250,170 C300,138 420,128 520,150" fill="none" stroke="#c9694f" stroke-width="10" stroke-dasharray="14 4" stroke-linecap="round"/>
+          <!-- torre wi-fi -->
+          <g transform="translate(392,236)">
+            <path d="M-10,22 L0,-30 L10,22 M-6,4 L6,4 M-8,14 L8,14" fill="none" stroke="#e9eef7" stroke-width="4"/>
+            <circle cx="0" cy="-32" r="5" fill="#d71936"/>
+            <path d="M-14,-44 a20,20 0 0 1 28,0 M-24,-54 a34,34 0 0 1 48,0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- bandera -->
+          <g transform="translate(450,214)"><path d="M0,30 V-34" stroke="#e9eef7" stroke-width="4"/><rect x="2" y="-34" width="42" height="26" fill="#d71936"/><path d="M2,-28 h42 M2,-20 h42 M2,-12 h42" stroke="#fff" stroke-width="3"/><rect x="2" y="-34" width="18" height="14" fill="#07265f"/></g>
+          <!-- laboratorio frente al mar -->
+          <g transform="translate(300,358)">
+            <rect x="-56" y="-34" width="112" height="56" rx="4" fill="#e9eef7"/><rect x="-56" y="-42" width="112" height="12" rx="3" fill="#07265f"/>
+            <g fill="#5fb0e6"><rect x="-46" y="-22" width="20" height="16"/><rect x="-20" y="-22" width="20" height="16"/><rect x="6" y="-22" width="20" height="16"/><rect x="32" y="-22" width="14" height="16"/></g>
+            <rect x="-8" y="0" width="16" height="22" fill="#07265f"/>
+          </g>
+          <!-- cancha de ping-pong -->
+          <g transform="translate(512,300) rotate(-8)"><rect x="-38" y="-22" width="76" height="44" rx="3" fill="#1c6b46" stroke="#fff" stroke-width="3"/><path d="M0,-26 V26" stroke="#fff" stroke-width="4"/><path d="M-38,0 H38" stroke="#fff" stroke-width="1.5"/><circle cx="18" cy="-10" r="4" fill="#fff"/></g>
+          <!-- hamacas -->
+          <g transform="translate(560,384)"><path d="M-36,-4 C-18,22 18,22 36,-4" fill="none" stroke="#d71936" stroke-width="7" stroke-linecap="round"/><path d="M-36,-4 C-18,14 18,14 36,-4" fill="none" stroke="#fff" stroke-width="3"/></g>
+          <!-- helipuerto -->
+          <g transform="translate(262,258)"><circle r="30" fill="#2f3b52"/><circle r="24" fill="none" stroke="#f2c94c" stroke-width="3"/><text y="11" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="32" fill="#fff">H</text></g>
+          <!-- aduana, muelle y bote -->
+          <path d="M606,402 L690,452" stroke="#7a4d22" stroke-width="12" stroke-linecap="round"/>
+          <path d="M606,402 L690,452" stroke="#a7713a" stroke-width="6" stroke-dasharray="6 5"/>
+          <g transform="translate(596,398)"><rect x="-18" y="-24" width="36" height="28" fill="#e9eef7"/><path d="M-22,-24 L0,-40 L22,-24Z" fill="#d71936"/><rect x="-6" y="-12" width="12" height="16" fill="#07265f"/></g>
+          <g transform="translate(722,470)"><path d="M-30,0 L30,0 L20,14 L-20,14Z" fill="#e9eef7"/><path d="M0,0 V-34 L22,-6Z" fill="#fff"/><path d="M0,-34 V0" stroke="#7a4d22" stroke-width="3"/></g>
+          <!-- palmeras -->
+          <use href="#palm" x="200" y="306" width="80" height="90"/>
+          <use href="#palm" x="168" y="352" width="80" height="90"/>
+          <use href="#palm" x="352" y="410" width="80" height="90"/>
+          <use href="#palm" x="490" y="372" width="80" height="90"/>
+          <use href="#palm" x="600" y="372" width="80" height="90"/>
+          <use href="#palm" x="560" y="212" width="80" height="90"/>
+          <use href="#palm" x="300" y="182" width="80" height="90"/>
+          <!-- rosa de los vientos y título -->
+          <g transform="translate(724,86)"><circle r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M0,-44 L8,0 L0,44 L-8,0Z" fill="#fff"/><path d="M0,-44 L8,0 L-8,0Z" fill="#d71936"/><text y="-50" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" fill="#fff">N</text></g>
+          <g transform="translate(40,40)"><rect width="250" height="74" fill="#fff"/><rect x="5" y="5" width="240" height="64" fill="none" stroke="#07265f" stroke-width="2"/><text x="125" y="40" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-size="30" fill="#07265f" letter-spacing="1">ISLA COMPUTACIÓN</text><text x="125" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" fill="#d71936">Escala: 1 cm = 1 siesta</text></g>
+          <!-- marcadores numerados -->
+          <g class="pins" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+            <g transform="translate(300,300)"><circle r="16"/><text y="7">1</text></g>
+            <g transform="translate(392,170)"><circle r="16"/><text y="7">2</text></g>
+            <g transform="translate(512,254)"><circle r="16"/><text y="7">3</text></g>
+            <g transform="translate(560,350)"><circle r="16"/><text y="7">4</text></g>
+            <g transform="translate(262,208)"><circle r="16"/><text y="7">5</text></g>
+            <g transform="translate(640,380)"><circle r="16"/><text y="7">6</text></g>
+            <g transform="translate(468,120)"><circle r="16"/><text y="7">7</text></g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="isla-side">
+        <ol class="legend">
+          <li><b>Laboratorio frente al mar</b><span>Máquinas nuevas que encienden en menos de un minuto.</span></li>
+          <li><b>Torre Wi-Fi sin Fortinet</b><span>Navegación libre en toda la isla.</span></li>
+          <li><b>Cancha de ping-pong</b><span>Con red reglamentaria y vista al atardecer.</span></li>
+          <li><b>Zona de siesta</b><span>Hamacas entre palmeras, uso obligatorio después del parcial.</span></li>
+          <li><b>Helipuerto presidencial</b><span>Para cuando el presidente llegue tarde a clase.</span></li>
+          <li><b>Aduana y oficina de visas</b><span>Las demás carreras pueden visitar la isla, previa solicitud de visa.</span></li>
+          <li><b>El muro</b><span>Cortesía de Teleco (cuando paguen).</span></li>
+        </ol>
+        <dl class="ficha">
+          <div><dt>Financiamiento</dt><dd>Cuotas del CE y venta de gorras</dd></div>
+          <div><dt>Idioma oficial</dt><dd>Español y C++</dd></div>
+          <div><dt>Ubicación</dt><dd>Por confirmar (con buena señal)</dd></div>
+          <div><dt>Moneda</dt><dd>Créditos académicos</dd></div>
+        </dl>
+
+        <form class="visa" id="visa">
+          <h3>Solicita tu visa</h3>
+          <p>¿Eres de otra carrera y quieres visitar la isla? Elige tu carrera y el Departamento de Estado revisará tu caso al instante.</p>
+          <div class="visa-row">
+            <label class="sr" for="visa-c">Tu carrera</label>
+            <select id="visa-c"></select>
+            <button class="button" type="submit">Solicitar visa</button>
+          </div>
+          <div class="visa-out" id="visa-out" aria-live="polite" hidden>
+            <span class="visa-stamp" id="visa-stamp"></span>
+            <p id="visa-msg"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRATADOS (vicepresidente) =================
+     Para agregar un tratado, copia un <article class="treaty">. Estado: ok | wait | broken -->
+<section class="section paper" id="tratados" aria-labelledby="tratados-title">
+  <div class="wrap">
+    <div class="state-head">
+      <img src="img/vicepresidente.jpg" alt="" width="640" height="800" loading="lazy">
+      <div>
+        <p class="kicker"><svg><use href="#i-star"/></svg>Departamento de Estado · Propuesta del Vicepresidente</p>
+        <h2 class="title" id="tratados-title">Tratados de libre comercio</h2>
+        <p class="lead dark">Nuestro vicepresidente conoce a alguien en cada carrera y sabe de fiestas como nadie. Cada tratado se negoció personalmente y se firmó donde se firman los buenos acuerdos: en la pista de baile.</p>
+      </div>
+    </div>
+
+    <div class="treaties">
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#7a1f2b">D</span><h3>Derecho</h3></header>
+        <dl><dt>Computación da</dt><dd>Su página web profesional</dd><dt>Derecho da</dt><dd>Defensa legal ante el Comité Electoral</dd></dl>
+        <p class="where">Firmado en la fiesta de integración de cachimbos</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#5b5f66">A</span><h3>Arquitectura</h3></header>
+        <dl><dt>Computación da</dt><dd>Arreglo de laptops gratis, de por vida</dd><dt>Arquitectura da</dt><dd>El diseño de la Isla Computación</dd></dl>
+        <p class="where">Firmado en la hora loca del aniversario</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#6b3fa0">P</span><h3>Psicología</h3></header>
+        <dl><dt>Computación da</dt><dd>Soporte técnico ilimitado</dd><dt>Psicología da</dt><dd>Terapia grupal después de cada parcial</dd></dl>
+        <p class="where">Firmado en el after de fin de ciclo</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#1f7a6b">M</span><h3>Medicina</h3></header>
+        <dl><dt>Computación da</dt><dd>Instalación de todo su software</dd><dt>Medicina da</dt><dd>Control de presión antes de cada parcial</dd></dl>
+        <p class="where">Firmado en el cumpleaños de un amigo de un amigo</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#d4831a">C</span><h3>Comunicación</h3></header>
+        <dl><dt>Computación da</dt><dd>Wi-Fi que por fin funciona</dd><dt>Comunicación da</dt><dd>Cobertura en vivo de la campaña</dd></dl>
+        <p class="where">Firmado en una fiesta de disfraces (él iba de Tío Sam)</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty ok">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#b5562a">T</span><h3>Turismo y Hotelería</h3></header>
+        <dl><dt>Computación da</dt><dd>Página web para su restaurante del semestre</dd><dt>Turismo da</dt><dd>Catering para la mañana deportiva</dd></dl>
+        <p class="where">Firmado en la parrillada de integración</p><span class="seal">Ratificado</span>
+      </article>
+      <article class="treaty wait">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#3a4a5c">I</span><h3>Ingeniería Industrial</h3></header>
+        <dl><dt>Situación</dt><dd>Siguen usando nuestras computadoras</dd><dt>Medida vigente</dt><dd>Arancel del 200% hasta nuevo aviso</dd></dl>
+        <p class="where">Negociación pendiente para la próxima fiesta</p><span class="seal">En negociación</span>
+      </article>
+      <article class="treaty broken">
+        <header><span class="flag cs" title="Computación">★</span><span class="x">×</span><span class="flag" style="--f:#111">T</span><h3>Telecomunicaciones</h3></header>
+        <dl><dt>Situación</dt><dd>No han pagado el muro</dd><dt>Condición para negociar</dt><dd>Que paguen el muro</dd></dl>
+        <p class="where">No fueron invitados a ninguna fiesta</p><span class="seal">Relaciones rotas</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENCUESTAS Y DISCURSOS ================= -->
+<section class="section navy" id="encuestas" aria-labelledby="encuestas-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>Encuestas oficiales</p>
+    <h2 class="title" id="encuestas-title">Las encuestas no mienten (las nuestras)</h2>
+
+    <div class="polls">
+      <figure class="poll">
+        <figcaption><b>Intención de voto</b><span>Encuesta a 2 personas, ambas de la Lista 2</span></figcaption>
+        <div class="bars">
+          <div class="bar win"><span>Lista 2</span><div class="track"><i style="--v:100%"></i></div><b>100%</b></div>
+          <div class="bar"><span>Otras listas</span><div class="track"><i style="--v:0%"></i></div><b>0%</b></div>
+          <div class="bar"><span>Indecisos</span><div class="track"><i style="--v:0%"></i></div><b>0%</b></div>
+        </div>
+        <p class="note">Margen de error: no existe.</p>
+      </figure>
+      <figure class="poll">
+        <figcaption><b>¿Qué es lo que más te emociona de la Lista 2?</b><span>Encuesta a 13 personas en una fiesta</span></figcaption>
+        <div class="bars">
+          <div class="bar win"><span>La isla</span><div class="track"><i style="--v:46%"></i></div><b>46%</b></div>
+          <div class="bar"><span>Las fiestas del vice</span><div class="track"><i style="--v:31%"></i></div><b>31%</b></div>
+          <div class="bar"><span>El muro</span><div class="track"><i style="--v:15%"></i></div><b>15%</b></div>
+          <div class="bar"><span>La gorra</span><div class="track"><i style="--v:8%"></i></div><b>8%</b></div>
+        </div>
+        <p class="note">Los porcentajes suman 100%. Lo revisamos dos veces.</p>
+      </figure>
+      <figure class="poll fake">
+        <figcaption><b>Titular de un medio no autorizado</b><span>Recortado para que el pueblo esté informado</span></figcaption>
+        <p class="headline">«Encuesta independiente revela que otra lista podría ganar»</p>
+        <span class="fake-stamp">Fake news</span>
+      </figure>
+    </div>
+
+    <h3 class="sub">Discursos de mitin</h3>
+    <div class="speeches">
+      <blockquote><p>«Nadie sabe más de algoritmos que yo. Nadie. Me lo dicen todos los días.»</p><cite>El Presidente, mitin en el patio</cite></blockquote>
+      <blockquote><p>«Vamos a ganar tanto que se van a cansar de ganar. Me van a decir: por favor, presidente, ya no más.»</p><cite>El Presidente, cierre de campaña</cite></blockquote>
+      <blockquote><p>«Tengo contactos en todas las carreras. En todas. Pregúntenle a cualquiera de Derecho.»</p><cite>El Vicepresidente, desde la pista de baile</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NACIÓN STARTUP ================= -->
+<section class="section red" id="startup" aria-labelledby="startup-title">
+  <div class="wrap startup">
+    <div>
+      <p class="kicker"><svg><use href="#i-star"/></svg>Economía del conocimiento</p>
+      <h2 class="title" id="startup-title">Computación, la nación startup</h2>
+      <p class="lead">Israel es conocido en el mundo como «la nación startup» por la cantidad de empresas tecnológicas que crea. Nosotros vamos más allá: una startup por estudiante, desde el primer ciclo.</p>
+      <ul class="stats">
+        <li><b>1</b><span>startup por estudiante</span></li>
+        <li><b>0</b><span>normas APA</span></li>
+        <li><b>100%</b><span>de los fracasos serán «pivots»</span></li>
+        <li><b>∞</b><span>reuniones que pudieron ser un correo</span></li>
+      </ul>
+    </div>
+    <div class="pitch">
+      <p class="pitch-t">Generador oficial de startups</p>
+      <p class="pitch-idea" id="idea" aria-live="polite">Es como Uber, pero para fotocopias.</p>
+      <p class="pitch-val" id="idea-val">Valoración estimada: 3 millones de soles en créditos académicos</p>
+      <button class="button white" type="button" id="idea-btn">Generar otra idea</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TIENDA (gorra descargable) ================= -->
+<section class="section paper" id="tienda" aria-labelledby="tienda-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>Tienda oficial de campaña</p>
+    <h2 class="title" id="tienda-title">Diseña tu gorra</h2>
+    <p class="lead dark">Escribe tu lema, elige el color y descárgala como imagen. Precio: gratis (lo paga Teleco).</p>
+
+    <div class="shop">
+      <div class="cap-stage">
+        <svg class="cap-art" id="cap-svg" viewBox="0 0 600 420" style="color:#d71936" role="img" aria-label="Vista previa de tu gorra">
+          <use href="#cap-body"/>
+          <g class="cap-text" id="cap-text" fill="#fff"><text x="300" y="196" text-anchor="middle" id="cap-l1">MAKE COMPUTACIÓN</text><text x="300" y="250" text-anchor="middle" id="cap-l2">GREAT AGAIN</text></g>
+        </svg>
+      </div>
+      <form class="cap-form" id="cap-form" autocomplete="off">
+        <div class="field"><label for="l1">Línea 1</label><input id="l1" maxlength="22" value="Make Computación"></div>
+        <div class="field"><label for="l2">Línea 2</label><input id="l2" maxlength="22" value="Great Again"></div>
+        <fieldset class="colors">
+          <legend>Color de la gorra</legend>
+          <label><input type="radio" name="cc" value="#d71936" checked><span style="--c:#d71936">Rojo</span></label>
+          <label><input type="radio" name="cc" value="#07265f"><span style="--c:#07265f">Azul</span></label>
+          <label><input type="radio" name="cc" value="#f4f4f2"><span style="--c:#f4f4f2">Blanco</span></label>
+          <label><input type="radio" name="cc" value="#1b1b1f"><span style="--c:#1b1b1f">Negro</span></label>
+        </fieldset>
+        <div class="presets">
+          <span>Lemas sugeridos</span>
+          <button type="button" data-a="Make Computación" data-b="Great Again">MCGA</button>
+          <button type="button" data-a="Teleco pagará" data-b="el muro">El muro</button>
+          <button type="button" data-a="Isla" data-b="Computación">La isla</button>
+          <button type="button" data-a="Vota" data-b="Lista 2">Vota 2</button>
+        </div>
+        <button class="button" type="submit" id="cap-dl">Descargar mi gorra</button>
+        <p class="hint" id="cap-msg" aria-live="polite">Se descarga como imagen PNG lista para tu estado.</p>
+      </form>
+    </div>
+
+    <ul class="merch">
+      <li><b>Polo «Teleco pagará el muro»</b><span>Algodón 100% estudiantil</span></li>
+      <li><b>Taza «Una startup por estudiante»</b><span>Para el café del pivot estratégico</span></li>
+      <li><b>Sticker «Isla Computación»</b><span>Ideal para la laptop</span></li>
+      <li><b>Pin del águila de la Lista 2</b><span>Edición limitada (a dos)</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= APOYOS: memoria + comunicado del PCC ================= -->
+<section class="section stars" id="apoyos" aria-labelledby="apoyos-title">
+  <div class="wrap">
+    <p class="kicker"><svg><use href="#i-star"/></svg>Apoyos recibidos</p>
+    <h2 class="title" id="apoyos-title">Hasta los rivales se unen</h2>
+    <div class="support">
+      <article class="memorial">
+        <div class="memorial-in">
+          <p class="memorial-label">En memoria</p>
+          <h3>Del partido<br>castelista</h3>
+          <div class="rule" aria-hidden="true">✦</div>
+          <img src="img/memoria-castelista.jpg" alt="Retrato del homenaje al partido castelista" width="600" height="803" loading="lazy">
+          <p>Nuestro partido decidió tomar parte de sus ideales y continuar su legado.</p>
+          <p class="sig">Los Fieles del Neto XIV</p>
+          <div class="rule" aria-hidden="true">✦</div>
+        </div>
+      </article>
+
+      <article class="communique">
+        <header>
+          <img src="img/logo-pcc.webp" alt="Emblema del Partido Comunista de Computación" width="120" height="161" loading="lazy">
+          <div><span>Comunicado oficial Nº 001-2026-CC/PCC</span><b>Partido Comunista de Computación · Lista 4</b></div>
+        </header>
+        <p><strong>Al pueblo estudiantil de Ciencia de la Computación:</strong></p>
+        <p>La Lista 2 y nuestro partido empezamos como rivales. Venimos de orillas ideológicas opuestas y durante la campaña no nos pusimos de acuerdo en casi nada, ni siquiera en tabs o espacios.</p>
+        <p>Sin embargo, la historia enseña que hasta los rivales más irreconciliables se unen cuando aparece un rival más grande. Por eso, el partido declara su <strong>apoyo total, incondicional e irrevocable</strong> (hasta nuevo aviso) a la Lista 2.</p>
+        <p>El 4 ya no está, pero 4 entre 2 da 2. El partido también sabe dividir.</p>
+        <blockquote>«Dejé la carrera. Hoy dejo la contienda. Pero al pueblo no lo dejo nunca.»<cite>Camarada Presidente</cite></blockquote>
+        <blockquote>«He perdido tres cursos y una elección. Lo importante es levantarse… y marcar el 2.»<cite>Camarada Vicepresidente</cite></blockquote>
+        <footer>
+          <div class="signs"><span>S. A. Del Valle D.</span><span>J. A. Castelo Ch.</span></div>
+          <svg class="wax" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4c7 0 9 6 15 7s12-2 16 3 1 12 5 17 10 6 10 12-5 10-5 16 6 11 3 16-10 5-14 9-4 11-9 13-11-2-17-2-12 6-17 3-4-10-9-14-12-3-15-9 4-11 3-16-6-10-4-16 8-7 11-12 1-12 6-16 11-1 17-3S43 4 50 4z" fill="#b3121f"/><circle cx="50" cy="50" r="30" fill="none" stroke="#ffd9a0" stroke-width="2" opacity=".7"/><path d="M50 30l5.6 12.4 13.4 1.3-10.2 9 3 13.2L50 59l-11.8 6.9 3-13.2-10.2-9 13.4-1.3z" fill="#ffe08a"/></svg>
+        </footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÓMO VOTAR ================= -->
+<section class="section paper" id="votar" aria-labelledby="votar-title">
+  <div class="wrap vote">
+    <div>
+      <p class="kicker"><svg><use href="#i-star"/></svg>Cómo votar</p>
+      <h2 class="title" id="votar-title">Marca el 2. Así de simple.</h2>
+      <ol class="steps">
+        <li><b>Ve a la oficina del Centro de Estudiantes</b><span>El día de la elección, en el horario que indique el Comité Electoral.</span></li>
+        <li><b>Muestra tu carné universitario y tu DNI</b><span>Los dos documentos son obligatorios.</span></li>
+        <li><b>Recibe tu cédula</b><span>Firmada por el presidente del Comité Electoral.</span></li>
+        <li><b>Busca el águila y marca el 2</b><span>Una X o un + dentro del recuadro de la Lista 2.</span></li>
+        <li><b>Deposítala en el ánfora y firma el padrón</b><span>Listo. Ya hiciste a Computación grande otra vez.</span></li>
+      </ol>
+    </div>
+    <div class="ballot" aria-label="Ejemplo de cédula con la Lista 2 marcada">
+      <p class="ballot-t">Cédula de sufragio · CE EPCC</p>
+      <div class="bl"><span class="n">1</span><span>Lista 1</span><span class="bx"></span></div>
+      <div class="bl us"><span class="n">2</span><span class="nm"><img src="img/emblema.svg" alt="" width="40" height="40">Los Fieles del Neto XIV</span><span class="bx"></span></div>
+      <div class="bl"><span class="n">3</span><span>Lista 3</span><span class="bx"></span></div>
+      <p class="ballot-note">Ejemplo referencial. El diseño oficial de la cédula lo define el Comité Electoral.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AVISO IMPORTANTE ================= -->
+<aside class="disclaimer" id="aviso" aria-labelledby="aviso-title">
+  <div class="wrap">
+    <h2 id="aviso-title">Aviso importante</h2>
+    <p>Las propuestas y el contenido que se muestran en esta página son puramente de broma y humorísticos. Ningún contenido es real ni pretende ofender ni atacar a nadie.</p>
+    <p>La postulación de esta lista se dio únicamente con el fin de que no se repitiera lo de este año, donde se restringió muchas veces el derecho a la libertad de expresión, hubo restricciones de grupos, problemas con la mañana deportiva y spam innecesario. Pero, en vista de que hay mejores postulantes, se les pide tomar en cuenta esto.</p>
+  </div>
+</aside>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <img src="img/emblema.svg" alt="" width="84" height="84">
+    <p class="footer-big">Make Computación Great Again</p>
+    <p>Los Fieles del Neto XIV · Lista 2 · Centro de Estudiantes de Ciencia de la Computación</p>
+    <a href="#inicio">Volver al inicio ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
