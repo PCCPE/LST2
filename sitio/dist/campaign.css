@@ -1,0 +1,123 @@
+/* La Casa del Neto: estrellas, franjas y solemnidad completamente injustificada. */
+.topline{background:var(--red);letter-spacing:2.5px;border-bottom:3px solid var(--navy)}
+.topline span{color:white}
+.header{border-bottom:5px solid var(--navy)}
+.header nav{gap:24px}
+.brand img{width:58px;height:58px}
+.brand{font-size:21px}
+.hero{position:relative;isolation:isolate;padding-top:80px;padding-bottom:75px;max-width:1440px;background:#f4f6fa}
+.hero:before{content:'';position:absolute;inset:0;z-index:-2;background:url('assets/bandera.svg') center/cover;opacity:.12}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff 0%,#fffffff0 25%,#ffffff90 62%,#ffffff15 100%)}
+.hero .eyebrow{color:var(--red);letter-spacing:1.8px}
+.hero h1{text-shadow:3px 3px white,5px 5px #10244915}
+.hero-desc{color:var(--navy);font-weight:500}
+.campaign-poster{position:relative;outline:1px solid white;outline-offset:-4px;box-shadow:14px 14px 0 #10244920,0 15px 40px #10244920}
+.poster-head{padding-right:100px;min-height:56px;align-items:center}
+.poster-head span:last-child{display:none}
+.election-stamp{position:absolute;right:-22px;top:-30px;z-index:2;width:112px;height:112px;border:4px double white;outline:5px solid var(--red);border-radius:50%;background:var(--red);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transform:rotate(12deg);font:700 15px/1.4 var(--display);letter-spacing:2px;box-shadow:5px 6px 0 #10244920}
+.election-stamp strong{font-size:23px;letter-spacing:.5px}
+.election-stamp>span{font-size:12px}
+.poster-stripes{height:28px;background:repeating-linear-gradient(0deg,var(--red) 0,var(--red) 7px,white 7px,white 14px)}
+.ribbon{border-top:5px solid white;border-bottom:5px solid var(--navy);padding-top:19px;padding-bottom:19px}
+.oil-card{border:2px solid var(--navy);box-shadow:7px 7px 0 #c9d3e2;background:linear-gradient(145deg,#eef1f7,#e0e8f3)}
+.oil-tag{display:inline-block;background:var(--navy);color:white;padding:6px 12px}
+.federal-file{background:var(--navy);color:white;max-width:none;position:relative;border-top:12px solid var(--red);border-bottom:12px solid var(--red)}
+.file-heading{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.file-heading .eyebrow{color:#c1cde2}
+.file-heading h2{font:800 clamp(50px,5vw,76px)/.95 var(--display);margin-top:18px}
+.file-heading h2 em{color:#ff929f}
+.classified-stamp{border:4px double #ff929f;color:#ff929f;transform:rotate(-10deg);padding:15px 24px;font:800 40px/1 var(--display);text-align:center;letter-spacing:2px;opacity:.9}
+.classified-stamp small{display:block;font:700 11px/1.8 var(--body);letter-spacing:1px;margin-top:5px}
+.case-files{max-width:1200px;margin:45px auto 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff45;border-bottom:1px solid #ffffff45}
+.case-files article{padding:32px 28px 34px 0}
+.case-files article+article{border-left:1px solid #ffffff45;padding-left:28px}
+.case-label{font-size:11px;letter-spacing:1.6px;color:#ff929f;font-weight:700;line-height:1.6;display:block}
+.case-files h3{font:700 30px/1.1 var(--display);margin:15px 0}
+.case-files p{color:#c7d3e6;font-size:15px;line-height:1.8}
+.press-room{max-width:1200px;margin:35px auto 0;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.press-room>div{max-width:720px}
+.press-room p{font-size:19px;line-height:1.6;margin-top:10px;min-height:3.2em}
+.press-room .button{flex-shrink:0;border:1px solid #ff929f}
+.legacy{border-top:6px solid white}
+.closing{position:relative;isolation:isolate;overflow:hidden}
+.closing:before{content:'';position:absolute;inset:0;background:url('assets/bandera.svg') center/cover;opacity:.08;z-index:-1}
+.closing>img{width:110px;height:110px;filter:drop-shadow(0 5px 0 #10244912)}
+.closing h2{font-size:clamp(52px,6vw,84px)}
+.closing-note{max-width:530px;margin:8px auto 0;font-size:13px;color:#465570}
+footer{border-top:8px solid var(--red)}
+@media(min-width:1500px){.federal-file{padding-left:calc((100% - 1268px)/2);padding-right:calc((100% - 1268px)/2)}}
+@media(max-width:1000px){.header nav{gap:15px}.header nav a{font-size:13px}.brand{font-size:18px}.brand img{width:46px;height:46px}.press-room{align-items:start}.press-room .button{max-width:200px}.case-files article{padding-right:20px}.case-files article+article{padding-left:20px}.case-files h3{font-size:27px}}
+@media(max-width:640px){.topline{font-size:9px;letter-spacing:1px}.hero{padding-top:42px;padding-bottom:48px}.hero:before{background-position:25% center;opacity:.1}.hero:after{background:linear-gradient(180deg,#ffffffd9,#ffffff50)}.hero .eyebrow{font-size:10px;letter-spacing:1px}.campaign-poster{margin-top:10px}.election-stamp{width:96px;height:96px;right:-9px;top:-24px;font-size:13px}.election-stamp strong{font-size:20px}.poster-head{padding-right:95px;font-size:10px}.ribbon{font-size:18px}.file-heading{gap:15px;align-items:start}.file-heading .eyebrow{font-size:10px;letter-spacing:1px;max-width:205px}.file-heading h2{font-size:52px}.classified-stamp{font-size:23px;padding:10px 8px;letter-spacing:.5px;margin-top:44px;max-width:128px}.classified-stamp small{font-size:9px;line-height:1.5}.case-files{grid-template-columns:1fr;margin-top:30px}.case-files article,.case-files article+article{padding:25px 0;border-left:0}.case-files article+article{border-top:1px solid #ffffff35}.case-files h3{font-size:31px}.case-files p{font-size:16px}.press-room{flex-direction:column;gap:22px}.press-room p{font-size:18px;min-height:5em}.press-room .button{max-width:none;width:100%}.closing h2{font-size:clamp(45px,11.5vw,67px)}.oil-card{margin-right:7px}}
+
+.study-trip .trip-photo{margin:0 0 24px 50px;border:1px solid #cbd2de;background:var(--navy);color:white;overflow:hidden}
+.trip-photo img{width:100%;height:auto;aspect-ratio:976/549;object-fit:cover}
+.trip-photo figcaption{padding:14px 16px;font-size:12px;line-height:1.7;letter-spacing:.5px}
+.trip-photo figcaption span{color:#ff929f;margin:0 6px}
+.study-trip p.trip-note{font-size:12px;padding-top:0;color:#667187}
+@media(max-width:640px){.study-trip .trip-photo{margin-left:0}.trip-photo figcaption{font-size:12px}.study-trip p.trip-note{padding-left:0}}
+
+/* Colores de campaña: azul intenso, rojo bandera y blanco de alto contraste. */
+.dossier-stamps{display:flex;align-items:center;gap:32px;flex-shrink:0}
+.decoration-sticker{width:138px;height:138px;object-fit:contain;border-radius:50%;border:4px solid white;transform:rotate(9deg);box-shadow:6px 7px 0 #00000035}
+@media(max-width:1000px){.dossier-stamps{gap:20px}.decoration-sticker{width:110px;height:110px}}
+@media(max-width:640px){.dossier-stamps{flex-direction:column;gap:18px;width:115px;margin-top:10px}.decoration-sticker{width:90px;height:90px}.dossier-stamps .classified-stamp{margin-top:0;font-size:22px}}
+:root{--navy:#07265f;--blue:#073ca4;--red:#d71936;--paper:#f3f6fc}
+body{background:var(--navy)}
+.topline{background:var(--red);border-bottom:4px solid white;padding:9px 14px}
+.header{background:var(--navy);color:white;border-bottom:7px solid var(--red)}
+.brand img{border:2px solid white;border-radius:50%}
+.header nav>a:not(.nav-vote):hover{color:#ffbdc6}
+.nav-vote{background:var(--red);border:2px solid white;color:white}
+.nav-vote strong{color:white}
+.hero{background:var(--blue);color:white;max-width:none;border-bottom:8px solid white}
+.hero:before{background:url('assets/estrellas.svg') 0 0/120px 104px;opacity:.22}
+.hero:after{background:linear-gradient(105deg,#07265ff2 0%,#073ca4b3 55%,#073ca400 100%)}
+.hero .eyebrow,.hero .star{color:white}
+.hero h1{text-shadow:4px 4px 0 #001a4d80}
+.hero h1 em{display:inline-block;color:white;background:var(--red);padding:1px 12px 9px;margin-top:10px;box-shadow:6px 6px 0 white;text-shadow:none;transform:rotate(-2deg)}
+.hero-desc{color:white}
+.hero .button{border:2px solid white;box-shadow:5px 5px 0 #001b50}
+.hero-foot span{color:white}
+.campaign-poster{background:var(--navy);border-color:white;outline-color:var(--red);outline-offset:-7px;box-shadow:14px 14px 0 var(--red),20px 20px 0 white}
+.poster-head{padding-left:18px}
+.poster-bottom{background:var(--red);margin-top:4px}
+.election-stamp{background:white;color:var(--red);border-color:var(--red);outline-color:white;box-shadow:5px 6px 0 #001b50}
+.poster-stripes{height:36px;background:repeating-linear-gradient(0deg,var(--red) 0,var(--red) 6px,white 6px,white 12px)}
+.ribbon{background:var(--red);border-top:0;border-bottom:8px solid white}
+.team{background:var(--red);color:white;position:relative;isolation:isolate;overflow:hidden}
+.team:before{content:'';position:absolute;inset:0;background:url('assets/estrellas.svg') right center/150px 130px;opacity:.08;z-index:-1}
+.team h2 em{color:white;text-decoration:underline;text-decoration-color:var(--navy);text-decoration-thickness:6px;text-underline-offset:8px}
+.team-copy>p:first-child,.team .small-note{color:white}
+.team .text-link{border-color:white}.team .text-link:hover{color:#e0ebff}
+.proposals{background:var(--blue);color:white;border-top:12px solid white}
+.section-head h2 em{color:white;text-decoration:underline;text-decoration-color:#ff6c84;text-decoration-thickness:5px;text-underline-offset:7px}
+.section-head>p{color:white;border-left-color:#ff8093}
+.proposal-list{border-top:7px solid var(--red);background:white;color:var(--navy);padding:0 24px;box-shadow:8px 8px 0 #001e64}
+.proposal-list details[open] summary{color:var(--red)}
+.proposal-list summary:hover{background:#edf3ff}
+.oil-card{background:var(--red);color:white;border:4px solid white;box-shadow:8px 8px 0 #001e64}
+.oil-card h3 em{color:white}
+.oil-card img{background:white;mix-blend-mode:normal;border-radius:50%;border:7px solid white;box-shadow:0 6px 0 #07265f55}
+.oil-tag{background:white;color:var(--red);font-size:12px}
+.oil-seal{color:white;border-top:1px solid #ffffff80;padding-top:15px}
+.disclaimer{color:#e1eaff}
+.federal-file{background-color:var(--navy);background-image:linear-gradient(#07265ff5,#07265ff5),url('assets/estrellas.svg');border-top:14px solid var(--red);border-bottom:14px solid var(--red)}
+.legacy{border-top:7px solid white;border-bottom:7px solid white}
+.legacy-copy{background:linear-gradient(135deg,var(--blue),var(--navy))}
+.legacy-copy h2 em{color:white;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:7px}
+.legacy-copy .eyebrow,.legacy-copy>p:not(.eyebrow),.legacy-note{color:#e4edff}
+.legacy-stars{color:white}
+.closing{max-width:none;background:var(--red);color:white;border-bottom:9px solid white}
+.closing:before{background:url('assets/bandera.svg') center/cover;opacity:.18}
+.closing:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#b30e2bc9,#b30e2b75,#b30e2bc9);z-index:-1}
+.closing>img{width:130px;height:130px;border:5px solid white;border-radius:50%;box-shadow:0 0 0 7px var(--navy),0 0 0 9px white;margin-bottom:32px}
+.closing .eyebrow{letter-spacing:3px}
+.closing h2{text-shadow:4px 4px 0 var(--navy)}
+.vote-ticket>strong{background:white;border-color:white;box-shadow:7px 7px 0 var(--navy);color:var(--red)}
+.vote-ticket>strong:after{color:var(--navy)}
+.closing .button{background:var(--navy);border:2px solid white;box-shadow:5px 5px 0 #8d0922}
+.closing .button:hover{background:var(--blue)}
+.closing-note{color:white}
+footer{border-top:10px solid var(--blue);background:var(--navy)}
+@media(min-width:1500px){.hero,.closing{padding-left:calc((100% - 1268px)/2);padding-right:calc((100% - 1268px)/2)}}
+@media(max-width:640px){.menu{background:var(--red);color:white;border-color:white}.header nav{background:var(--navy);border-bottom:5px solid var(--red)}.hero:before{opacity:.2}.hero:after{background:linear-gradient(180deg,#07265fdd,#073ca433)}.hero h1 em{padding:1px 8px 7px;box-shadow:4px 4px 0 white}.campaign-poster{box-shadow:8px 8px 0 var(--red),13px 13px 0 white;margin-right:10px}.proposal-list{padding:0 16px;box-shadow:6px 6px 0 #001e64}.oil-card{margin-right:5px}.closing>img{width:110px;height:110px}.closing h2{text-shadow:3px 3px 0 var(--navy)}}
